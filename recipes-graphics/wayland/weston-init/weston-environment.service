@@ -1,0 +1,21 @@
+[Unit]
+Description=Propagate Weston environment to D-Bus and systemd user session
+PartOf=graphical-session.target
+After=weston.service
+Before=xdg-desktop-portal.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/systemctl --user import-environment \
+    WAYLAND_DISPLAY \
+    XDG_SESSION_TYPE \
+    DISPLAY
+ExecStart=/usr/bin/dbus-update-activation-environment --systemd \
+    WAYLAND_DISPLAY \
+    XDG_CURRENT_DESKTOP \
+    XDG_SESSION_TYPE \
+    DBUS_SESSION_BUS_ADDRESS
+
+[Install]
+WantedBy=graphical-session.target

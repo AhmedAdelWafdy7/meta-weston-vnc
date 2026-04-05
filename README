@@ -1,0 +1,23 @@
+This README file contains information on the contents of the meta-weston-vnc layer.
+
+This is used for screen sharing screen with vnc from remote board - tested on RPI4 - so bsp config is only for rpi4 right now, for other boards add their configs for a headless board, as i am not using and hdmi screen connected to the board. 
+
+In your conf/local.conf or image .bb:
+
+```python
+# Distro features required
+DISTRO_FEATURES:append = " wayland opengl systemd"
+DISTRO_FEATURES:remove = " x11"    # remove if not needed
+
+# Use systemd
+INIT_MANAGER = "systemd"
+
+# Required packages
+IMAGE_INSTALL:append = " \
+    weston \
+    weston-init \
+    weston-examples \
+    wayland-utils \
+    openssl \
+"
+```
