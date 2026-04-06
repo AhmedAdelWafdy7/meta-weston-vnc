@@ -17,8 +17,13 @@ SRC_URI:append = " \
     file://weston.service \
     file://weston-tls-setup.service \
 "
+WESTON_MAJOR = "${@d.getVar('PV').split('.')[0]}"
 
 do_install:append() {
+    
+    sed -i 's|@LIBWESTON_BACKEND_DIR@|/usr/lib/libweston-${WESTON_MAJOR}|g' \
+        ${D}${sysconfdir}/xdg/weston/weston.ini
+
     # --- VNC TLS directory ---
     install -m 0755 -d ${D}${sysconfdir}/vnc/keys/
     chown weston:weston ${D}${sysconfdir}/vnc/keys/ || true
